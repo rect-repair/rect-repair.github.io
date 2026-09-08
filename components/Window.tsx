@@ -58,11 +58,11 @@ export default function Window({
         <div className="flex space-x-1">
           <button
             onClick={handleClose}
-            className="retro-button"
+            className="window-close-button"
             title="Close"
             type="button"
           >
-            ×
+            <img src="/images/icons/close.png" alt="Close" />
           </button>
         </div>
       </div>

@@ -15,7 +15,6 @@ import AboutWindow from '@/components/windows/AboutWindow';
 import AlternativeRealityWindow from '@/components/windows/AlternativeRealityWindow';
 import TradingWindow from '@/components/windows/TradingWindow';
 import HtmlDayWindow from '@/components/windows/HtmlDayWindow';
-import FoundMediaWindow from '@/components/windows/FoundMediaWindow';
 import MentionsWindow from '@/components/windows/MentionsWindow';
 import EncounterWindow from '@/components/windows/EncounterWindow';
 import ScreeningGuidelinesWindow from '@/components/windows/ScreeningGuidelinesWindow';
@@ -107,7 +106,7 @@ const desktopSections: DesktopSection[] = [
         label: 'found media vj battle',
         iconSrc: '/images/icons/vj-battle.png',
         iconAlt: 'Found Media VJ Battle Royale',
-        openPath: 'found-media',
+        openPath: 'http://rect.repair/found-media-vj-battle/',
         isNew: true,
       },
       {
@@ -317,15 +316,6 @@ function DesktopContent() {
         height: 580,
         isVisible: true,
       },
-      'found-media': {
-        id: 'found-media',
-        title: 'FOUND MEDIA VJ BATTLE ROYALE',
-        x: 64,
-        y: 36,
-        width: 920,
-        height: 600,
-        isVisible: true,
-      },
       'shanghai-encounter': {
         id: 'shanghai-encounter',
         title: 'shanghai encounter 1.0 + 2.0',
@@ -495,7 +485,6 @@ function DesktopContent() {
           {window.id === 'alternative-reality' && <AlternativeRealityWindow />}
           {window.id === 'happy-trading-post' && <TradingWindow />}
           {window.id === 'html-2026' && <HtmlDayWindow />}
-          {window.id === 'found-media' && <FoundMediaWindow />}
           {window.id === 'shanghai-encounter' && <EncounterWindow />}
           {window.id === 'screening-guidelines' && <ScreeningGuidelinesWindow />}
         </Window>

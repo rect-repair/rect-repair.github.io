@@ -19,6 +19,7 @@ import HtmlDayWindow from '@/components/windows/HtmlDayWindow';
 import FoundMediaWindow from '@/components/windows/FoundMediaWindow';
 import MentionsWindow from '@/components/windows/MentionsWindow';
 import EncounterWindow from '@/components/windows/EncounterWindow';
+import ScreeningGuidelinesWindow from '@/components/windows/ScreeningGuidelinesWindow';
 
 interface DesktopIconDef {
   id: string;
@@ -87,11 +88,20 @@ const desktopSections: DesktopSection[] = [
     title: '2026',
     icons: [
       {
-        id: 'alternative-reality',
-        label: '[[alternate reality]]: week!',
-        iconSrc: '/images/icons/arg.png',
-        iconAlt: '[[alternate reality]]: WEEK!',
-        openPath: 'alternative-reality',
+        id: 'screening-guidelines',
+        label: 'screening guidelines',
+        iconSrc: '/images/icons/cinema.png',
+        iconAlt: 'arg: a second investigation into the "screening guidelines"',
+        openPath: 'screening-guidelines',
+        isNew: true,
+      },
+      {
+        id: 'html-2026',
+        label: 'html day 2026',
+        iconSrc: '/images/icons/html.png',
+        iconAlt: 'HTML DAY 2026 shanghai',
+        openPath: 'html-2026',
+        isNew: true,
       },
       {
         id: 'found-media',
@@ -109,12 +119,11 @@ const desktopSections: DesktopSection[] = [
         openPath: 'happy-trading-post',
       },
       {
-        id: 'html-2026',
-        label: 'html day 2026',
-        iconSrc: '/images/icons/html.png',
-        iconAlt: 'HTML DAY 2026 shanghai',
-        openPath: 'html-2026',
-        isNew: true,
+        id: 'alternative-reality',
+        label: '[[alternate reality]]: week!',
+        iconSrc: '/images/icons/arg.png',
+        iconAlt: '[[alternate reality]]: WEEK!',
+        openPath: 'alternative-reality',
       },
     ],
   },
@@ -300,6 +309,15 @@ function DesktopContent() {
         height: 420,
         isVisible: true,
       },
+      'screening-guidelines': {
+        id: 'screening-guidelines',
+        title: 'arg: a second investigation into the "screening guidelines"',
+        x: 220,
+        y: 130,
+        width: 620,
+        height: 420,
+        isVisible: true,
+      },
     };
 
     openWindow(windowConfigs[windowType as keyof typeof windowConfigs]);
@@ -451,6 +469,7 @@ function DesktopContent() {
           {window.id === 'html-2026' && <HtmlDayWindow />}
           {window.id === 'found-media' && <FoundMediaWindow />}
           {window.id === 'shanghai-encounter' && <EncounterWindow />}
+          {window.id === 'screening-guidelines' && <ScreeningGuidelinesWindow />}
         </Window>
       ))}
     </div>

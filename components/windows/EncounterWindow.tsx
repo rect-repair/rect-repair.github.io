@@ -39,7 +39,7 @@ export default function EncounterWindow() {
         ferry, and shared bikes, solving puzzles along a scenic route.
       </p>
       <p>
-        We first designed andran Encounter 1.0 in December 2024 for about 40 players, then
+        We first designed and ran Encounter 1.0 in December 2024 for about 40 players, then
         made a new version with new routes and puzzles with Encounter 2.0 in July 2025 with also about 60 players. The records and results of the run are documneted below:
       </p>
 

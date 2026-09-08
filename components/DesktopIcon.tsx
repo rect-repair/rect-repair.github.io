@@ -66,7 +66,7 @@ export default function DesktopIcon({
 
   const iconComponent = (
     <div
-      className={`desktop-icon ${id === 'happy-trading-post' ? 'desktop-icon-happy-glow' : ''}`}
+      className="desktop-icon"
       onClick={handleClick}
       style={animationDelay ? { animationDelay } : undefined}
     >

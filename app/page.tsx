@@ -13,7 +13,6 @@ import ContactWindow from '@/components/windows/ContactWindow';
 import KyotoWindow from '@/components/windows/KyotoWindow';
 import AboutWindow from '@/components/windows/AboutWindow';
 import AlternativeRealityWindow from '@/components/windows/AlternativeRealityWindow';
-import CedarOSWindow from '@/components/windows/CedarOSWindow';
 import TradingWindow from '@/components/windows/TradingWindow';
 import HtmlDayWindow from '@/components/windows/HtmlDayWindow';
 import FoundMediaWindow from '@/components/windows/FoundMediaWindow';
@@ -132,11 +131,18 @@ const desktopSections: DesktopSection[] = [
     title: '2025',
     icons: [
       {
+        id: 'html-2025',
+        label: 'html day 2025',
+        iconSrc: '/images/icons/html2025.png',
+        iconAlt: 'HTML Day 2025 Shanghai',
+        openPath: 'https://html-energy-shanghai-2025.yufeng.place/',
+      },
+      {
         id: 'cedar-os',
         label: 'cedar-os',
         iconSrc: '/images/icons/cedar.png',
         iconAlt: 'CEDAR-OS',
-        openPath: 'cedar-os',
+        openPath: 'http://rect.repair/cedar-os/',
       },
       {
         id: 'kyoto',
@@ -159,10 +165,12 @@ const desktopSections: DesktopSection[] = [
 function DesktopContent() {
   const { windows, openWindow } = useWindow();
   const [vw, setVw] = useState(0);
+  const [vh, setVh] = useState(0);
 
   useEffect(() => {
     const update = () => {
       setVw(window.innerWidth);
+      setVh(window.innerHeight);
     };
     update();
     window.addEventListener('resize', update);
@@ -182,145 +190,166 @@ function DesktopContent() {
       return; // Window already open
     }
 
+    // Leave room for margins + bottom menubar so the frame stays on screen
+    const maxW = Math.max(320, (vw || 1200) - 64);
+    const maxH = Math.max(240, (vh || 800) - 96);
+    const fit = (
+      config: {
+        id: string;
+        title: string;
+        x: number;
+        y: number;
+        width: number;
+        height: number;
+        isVisible: boolean;
+      }
+    ) => {
+      const width = Math.min(config.width, maxW);
+      const height = Math.min(config.height, maxH);
+      const x = Math.min(
+        Math.max(16, config.x),
+        Math.max(16, (vw || 1200) - width - 16)
+      );
+      const y = Math.min(
+        Math.max(16, config.y),
+        Math.max(16, (vh || 800) - height - 56)
+      );
+      return { ...config, x, y, width, height };
+    };
+
     const windowConfigs = {
       events: {
         id: 'events',
         title: 'Events Calendar',
-        x: 100,
-        y: 100,
-        width: 800,
-        height: 600,
+        x: 80,
+        y: 48,
+        width: 780,
+        height: 560,
         isVisible: true,
       },
       archive: {
         id: 'archive',
         title: 'Archive',
-        x: 200,
-        y: 150,
-        width: 800,
-        height: 600,
+        x: 100,
+        y: 56,
+        width: 780,
+        height: 560,
         isVisible: true,
       },
       games: {
         id: 'games',
         title: 'friends',
-        x: 150,
-        y: 250,
-        width: 600,
-        height: 500,
+        x: 120,
+        y: 80,
+        width: 560,
+        height: 440,
         isVisible: true,
       },
       shop: {
         id: 'shop',
         title: 'Consumerism',
-        x: 400,
-        y: 100,
-        width: 500,
-        height: 400,
+        x: 160,
+        y: 80,
+        width: 480,
+        height: 380,
         isVisible: true,
       },
       contact: {
         id: 'contact',
         title: 'socials',
-        x: 200,
-        y: 150,
-        width: 500,
-        height: 400,
+        x: 140,
+        y: 80,
+        width: 420,
+        height: 360,
         isVisible: true,
       },
       kyoto: {
         id: 'kyoto',
         title: '《京都存在维修计划》/Reality Restoration Project: Kyoto',
-        x: 300,
-        y: 200,
-        width: 800,
-        height: 600,
+        x: 100,
+        y: 48,
+        width: 780,
+        height: 560,
         isVisible: true,
       },
       about: {
         id: 'about',
         title: 'About',
-        x: 250,
-        y: 150,
-        width: 600,
-        height: 500,
+        x: 140,
+        y: 64,
+        width: 560,
+        height: 460,
         isVisible: true,
       },
       mentions: {
         id: 'mentions',
         title: 'mentions',
-        x: 280,
-        y: 140,
-        width: 640,
-        height: 480,
+        x: 140,
+        y: 64,
+        width: 600,
+        height: 440,
         isVisible: true,
       },
       'alternative-reality': {
         id: 'alternative-reality',
         title: '[[alternate reality]]: WEEK!',
-        x: 200,
-        y: 150,
-        width: 900,
-        height: 700,
-        isVisible: true,
-      },
-      'cedar-os': {
-        id: 'cedar-os',
-        title: 'CEDAR-OS',
-        x: 600,
-        y: 120,
-        width: 900,
-        height: 700,
+        x: 80,
+        y: 40,
+        width: 860,
+        height: 580,
         isVisible: true,
       },
       'happy-trading-post': {
         id: 'happy-trading-post',
         title: 'happy trading post!',
-        x: 1050,
-        y: 180,
-        width: 500,
-        height: 800,
+        x: 160,
+        y: 48,
+        width: 480,
+        height: 560,
         isVisible: true,
       },
       'html-2026': {
         id: 'html-2026',
         title: 'HTML DAY 2026 shanghai',
-        x: 350,
-        y: 160,
-        width: 900,
-        height: 700,
+        x: 80,
+        y: 40,
+        width: 860,
+        height: 580,
         isVisible: true,
       },
       'found-media': {
         id: 'found-media',
         title: 'FOUND MEDIA VJ BATTLE ROYALE',
-        x: 250,
-        y: 120,
-        width: 1280,
-        height: 860,
+        x: 64,
+        y: 36,
+        width: 920,
+        height: 600,
         isVisible: true,
       },
       'shanghai-encounter': {
         id: 'shanghai-encounter',
         title: 'shanghai encounter 1.0 + 2.0',
-        x: 320,
-        y: 160,
-        width: 560,
-        height: 420,
+        x: 160,
+        y: 72,
+        width: 540,
+        height: 400,
         isVisible: true,
       },
       'screening-guidelines': {
         id: 'screening-guidelines',
         title: 'arg: a second investigation into the "screening guidelines"',
-        x: 220,
-        y: 130,
-        width: 620,
-        height: 420,
+        x: 100,
+        y: 48,
+        width: 720,
+        height: 560,
         isVisible: true,
       },
     };
 
-    openWindow(windowConfigs[windowType as keyof typeof windowConfigs]);
+    const config =
+      windowConfigs[windowType as keyof typeof windowConfigs];
+    if (!config) return;
+    openWindow(fit(config));
   };
 
   const openIcon = (icon: DesktopIconDef) => {
@@ -464,7 +493,6 @@ function DesktopContent() {
           {window.id === 'about' && <AboutWindow />}
           {window.id === 'mentions' && <MentionsWindow />}
           {window.id === 'alternative-reality' && <AlternativeRealityWindow />}
-          {window.id === 'cedar-os' && <CedarOSWindow />}
           {window.id === 'happy-trading-post' && <TradingWindow />}
           {window.id === 'html-2026' && <HtmlDayWindow />}
           {window.id === 'found-media' && <FoundMediaWindow />}

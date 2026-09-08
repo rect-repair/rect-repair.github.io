@@ -24,12 +24,12 @@
 }
 
 ::selection {
-  background: #f1fa0b;
+  background: #e6ff00;
   color: #000000;
 }
 
 ::-moz-selection {
-  background: #f1fa0b;
+  background: #e6ff00;
   color: #000000;
 }
 
@@ -310,11 +310,13 @@ body {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  transition: opacity 200ms ease;
+  transition: filter 200ms ease;
 }
 
 .desktop-icon:hover .retro-icon img {
-  opacity: 0.75;
+  filter: drop-shadow(0 0 6px rgba(230, 255, 0, 0.95))
+    drop-shadow(0 0 14px rgba(230, 255, 0, 0.75))
+    drop-shadow(0 0 22px rgba(230, 255, 0, 0.45));
 }
 
 .desktop-icon-label {
@@ -327,12 +329,8 @@ body {
   white-space: pre-line;
 }
 
-/* .desktop-icon-happy-glow .desktop-icon-label {
-  max-width: 120px;
-} */
-
 .desktop-icon-label-text {
-  display: inline-block;
+  display: inline;
   color: #FF0004;
   background: transparent;
   font-size: 15px;
@@ -341,7 +339,7 @@ body {
   text-transform: lowercase;
   letter-spacing: 0.02em;
   font-family: 'Montserrat', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  padding: 1px 4px;
+  padding: 0 0.15em;
   white-space: pre-line;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
@@ -349,7 +347,7 @@ body {
 }
 
 .desktop-icon:hover .desktop-icon-label-text {
-  background: #f1fa0b;
+  background: #e6ff00;
   color: #ff0004;
 }
 
@@ -427,7 +425,7 @@ body {
   font-family: 'Songti SC', 'Songti', 'STSong', serif;
   font-style: normal;
   font-weight: 400;
-  color: #f1fa0b;
+  color: #e6ff00;
   -webkit-text-stroke: 2px #000;
   paint-order: stroke fill;
 }
@@ -527,23 +525,6 @@ body {
 .statusbar-crosshair {
   font-family: var(--mono);
   font-size: 9px;
-}
-
-/* Yellow glow and blinking animation for happy trading post icon */
-@keyframes yellow-glow-blink {
-
-  0%,
-  100% {
-    filter: drop-shadow(0 0 4px rgba(255, 215, 0, 0.85)) drop-shadow(0 0 6px rgba(255, 215, 0, 0.6));
-  }
-
-  50% {
-    filter: drop-shadow(0 0 7px rgba(255, 215, 0, 1)) drop-shadow(0 0 10px rgba(255, 215, 0, 0.8));
-  }
-}
-
-.desktop-icon-happy-glow .retro-icon img {
-  animation: yellow-glow-blink 1.5s ease-in-out infinite;
 }
 
 /* Scrollbar Styling */

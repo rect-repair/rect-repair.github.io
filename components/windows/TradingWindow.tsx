@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 
 export default function TradingWindow() {
-  const [currentUrl] = useState('http://rect.repair/happy-trading-post/');
+  const [currentUrl] = useState('https://rect.repair/happy-trading-post/');
   const [isLoading, setIsLoading] = useState(false);
 
   const handleRefresh = () => {

@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 
 export default function HtmlDayWindow() {
-  const [currentUrl] = useState('http://rect.repair/html-2026/');
+  const [currentUrl] = useState('https://rect.repair/html-2026/');
   const [isLoading, setIsLoading] = useState(false);
 
   const handleRefresh = () => {

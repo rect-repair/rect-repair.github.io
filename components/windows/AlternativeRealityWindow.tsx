@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 
 export default function AlternativeRealityWindow() {
-  const [currentUrl] = useState('http://rect.repair/alternative-reality/about.html');
+  const [currentUrl] = useState('https://rect.repair/alternative-reality/about.html');
   const [isLoading, setIsLoading] = useState(false);
 
   const handleRefresh = () => {

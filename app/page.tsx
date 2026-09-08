@@ -106,7 +106,7 @@ const desktopSections: DesktopSection[] = [
         label: 'found media vj battle',
         iconSrc: '/images/icons/vj-battle.png',
         iconAlt: 'Found Media VJ Battle Royale',
-        openPath: 'http://rect.repair/found-media-vj-battle/',
+        openPath: 'https://rect.repair/found-media-vj-battle/',
         isNew: true,
       },
       {
@@ -141,7 +141,7 @@ const desktopSections: DesktopSection[] = [
         label: 'cedar-os',
         iconSrc: '/images/icons/cedar.png',
         iconAlt: 'CEDAR-OS',
-        openPath: 'http://rect.repair/cedar-os/',
+        openPath: 'https://rect.repair/cedar-os/',
       },
       {
         id: 'kyoto',

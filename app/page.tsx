@@ -18,6 +18,7 @@ import TradingWindow from '@/components/windows/TradingWindow';
 import HtmlDayWindow from '@/components/windows/HtmlDayWindow';
 import FoundMediaWindow from '@/components/windows/FoundMediaWindow';
 import MentionsWindow from '@/components/windows/MentionsWindow';
+import EncounterWindow from '@/components/windows/EncounterWindow';
 
 interface DesktopIconDef {
   id: string;
@@ -134,6 +135,13 @@ const desktopSections: DesktopSection[] = [
         iconSrc: '/images/icons/kyoto.png',
         iconAlt: 'Kyoto',
         openPath: 'kyoto',
+      },
+      {
+        id: 'shanghai-encounter',
+        label: 'shanghai encounter 1.0 + 2.0',
+        iconSrc: '/images/icons/encounter.png',
+        iconAlt: 'Shanghai Encounter 1.0 + 2.0',
+        openPath: 'shanghai-encounter',
       },
     ],
   },
@@ -281,6 +289,15 @@ function DesktopContent() {
         y: 120,
         width: 1280,
         height: 860,
+        isVisible: true,
+      },
+      'shanghai-encounter': {
+        id: 'shanghai-encounter',
+        title: 'shanghai encounter 1.0 + 2.0',
+        x: 320,
+        y: 160,
+        width: 560,
+        height: 420,
         isVisible: true,
       },
     };
@@ -433,6 +450,7 @@ function DesktopContent() {
           {window.id === 'happy-trading-post' && <TradingWindow />}
           {window.id === 'html-2026' && <HtmlDayWindow />}
           {window.id === 'found-media' && <FoundMediaWindow />}
+          {window.id === 'shanghai-encounter' && <EncounterWindow />}
         </Window>
       ))}
     </div>

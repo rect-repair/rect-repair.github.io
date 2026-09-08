@@ -22,10 +22,10 @@ const leaderboardData = [
 
 export default function KyotoWindow() {
   return (
-    <div className="h-full bg-white text-black p-4 flex flex-col">
+    <div className="h-full bg-[#f0f0f0] text-black p-4 flex flex-col">
       <div className="mb-6">
-        <div className="border border-black flex">
-          <div className="flex-1 px-2 py-1 border-r border-black">
+        <div className="border border-[#ff0004] flex">
+          <div className="flex-1 px-2 py-1 border-r border-[#ff0004]">
             <h2 className="text-xl font-bold text-custom-red">Project Completion Leaderboard</h2>
           </div>
           <div className="px-2 py-1">
@@ -35,9 +35,9 @@ export default function KyotoWindow() {
       </div>
       <div className="text-sm p-2"></div>
       <div className="overflow-auto flex-1">
-        <table className="w-full border-collapse border border-black">
+        <table className="w-full border-collapse border border-[#ff0004]">
           <thead>
-            <tr className="bg-gray-200 border-b border-black">
+            <tr className="bg-white border-b border-[#ff0004]">
             <th className="text-left px-2 py-1 font-bold text-sm">Rank</th>
             <th className="text-left px-2 py-1 font-bold text-sm">Team Name</th>
             <th className="text-left px-2 py-1 font-bold text-sm">Completion Time</th>
@@ -49,7 +49,7 @@ export default function KyotoWindow() {
             {leaderboardData.map((player) => (
               <tr 
                 key={player.rank} 
-                className={`border-b border-black bg-white hover:bg-gray-100 ${
+                className={`border-b border-[#ff0004] bg-white hover:bg-red-50 ${
                   player.rank <= 3 ? 'bg-yellow-50' : ''
                 }`}
               >

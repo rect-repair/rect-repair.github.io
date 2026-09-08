@@ -2,79 +2,42 @@
 
 import React from 'react';
 
-const contactMethods = [
+const socials = [
   {
-    id: 1,
     name: 'Email',
-    description: '',
-    icon: '/images/icons/email.png',
-    action: 'mailto:rectanglerepair@gmail.com',
-    color: 'text-arngren-blue'
+    href: 'mailto:rectanglerepair@gmail.com',
   },
   {
-    id: 2,
     name: 'Instagram',
-    description: '',
-    icon: '/images/icons/instagram.png',
-    action: 'https://www.instagram.com/rect_repair/',
-    color: 'text-arngren-blue'
-
+    href: 'https://www.instagram.com/rect_repair/',
   },
   {
-    id: 3,
     name: 'Wechat',
-    description: '',
-    icon: '/images/icons/wechat.png',
-      action: 'https://mp.weixin.qq.com/s/rb_z1VrImr9Y8xuC-Lcqlg',
-    color: 'text-arngren-blue'
+    href: 'https://mp.weixin.qq.com/s/rb_z1VrImr9Y8xuC-Lcqlg',
   },
   {
-    id: 4,
     name: 'Red Note',
-    description: '',
-    icon: '/images/icons/rednote.png',
-      action: 'https://www.xiaohongshu.com/user/profile/5f32378b0000000001007d1f',
-    color: 'text-arngren-blue'
+    href: 'https://www.xiaohongshu.com/user/profile/5f32378b0000000001007d1f',
   },
-
 ];
 
 export default function ContactWindow() {
-  const handleContactClick = (action: string) => {
-    window.open(action, '_blank');
-  };
-
   return (
-    <div className="h-full bg-white text-black">
-      <div className="p-4">
-        <div className="flex items-center mb-4">
-          <img src="/images/icons/contact.png" alt="Contact" className="w-6 h-6 mr-2" />
-          <h2 className="text-xl font-bold text-arngren-blue">Get in Touch</h2>
-        </div>
-        
-        <div className="grid grid-cols-3 gap-2">
-          {contactMethods.map((method) => (
-            <div
-              key={method.id}
-              className="bg-white border-1 border-black p-3 hover:bg-gray-100 transition-all duration-300 cursor-pointer"
-              onClick={() => handleContactClick(method.action)}
+    <div className='h-full bg-[#f0f0f0] text-black overflow-auto px-6 pt-6 pb-10'>
+      <ul className='list-disc pl-5 space-y-4 text-base leading-relaxed'>
+        {socials.map((item) => (
+          <li key={item.name}>
+            <a
+              href={item.href}
+              className='text-[#ff0004] hover:underline'
+              target='_blank'
+              rel='noopener noreferrer'
             >
-              <div className="text-center">
-                <div className="mb-2 flex justify-center">
-                  <img src={method.icon} alt={method.name} className="w-12 h-12" />
-                </div>
-                <h3 className={`font-bold text-sm ${method.color} mb-1`}>
-                  {method.name}
-                </h3>
-                <p className="text-xs text-black">
-                  {method.description}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-        
-      </div>
+              {item.name}
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

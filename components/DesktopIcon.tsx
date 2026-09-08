@@ -13,6 +13,7 @@ export default function DesktopIcon({
   y = 0,
   index,
   isNew,
+  staticLayout = false,
 }: DesktopIconProps) {
   const [position, setPosition] = useState({ x, y });
   const [isDragging, setIsDragging] = useState(false);
@@ -79,6 +80,10 @@ export default function DesktopIcon({
     </div>
   );
 
+  if (staticLayout) {
+    return iconComponent;
+  }
+
   return (
     <>
       {/*  mobile normal flexbox layout*/}
@@ -91,7 +96,7 @@ export default function DesktopIcon({
         onStop={handleDragStop}
         handle='.desktop-icon'
         bounds='parent'
-        className='hidden md:block'
+        className='hidden md:block z-[1]'
       >
         {iconComponent}
       </CustomDraggable>

@@ -29,4 +29,6 @@ export interface DesktopIconProps {
   y?: number;
   index?: number;
   isNew?: boolean;
+  /** When true, sit in normal document flow (no absolute drag positioning). */
+  staticLayout?: boolean;
 }

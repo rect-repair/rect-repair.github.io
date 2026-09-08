@@ -66,7 +66,7 @@ export default function GamesWindow() {
   };
 
   return (
-    <div className='h-full bg-white text-black p-4'>
+    <div className='h-full bg-[#f0f0f0] text-black p-4'>
       <h2 className='text-xl font-bold text-arngren-red mb-6'>
         🎮 Cool things from friends
       </h2>

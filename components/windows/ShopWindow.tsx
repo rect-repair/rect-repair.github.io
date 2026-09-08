@@ -10,7 +10,7 @@ const products = [
 
 export default function ShopWindow() {
   return (
-    <div className="h-full bg-white text-black p-4">
+    <div className="h-full bg-[#f0f0f0] text-black p-4">
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-xl font-bold text-arngren-red">Shop</h2>
         <button className="retro-button flex items-center space-x-1">

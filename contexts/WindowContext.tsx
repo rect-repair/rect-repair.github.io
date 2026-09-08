@@ -14,6 +14,9 @@ interface WindowContextType {
 
 const WindowContext = createContext<WindowContextType | undefined>(undefined);
 
+/** Windows always stack above desktop icons (z≈1) and the menubar (z=50). */
+const WINDOW_Z_BASE = 100;
+
 type WindowAction =
   | { type: 'OPEN_WINDOW'; payload: WindowState }
   | { type: 'CLOSE_WINDOW'; payload: string }
@@ -46,7 +49,7 @@ function windowReducer(state: WindowState[], action: WindowAction): WindowState[
       );
     
     case 'BRING_TO_FRONT':
-      const maxZIndex = Math.max(...state.map(w => w.zIndex), 0);
+      const maxZIndex = Math.max(...state.map(w => w.zIndex), WINDOW_Z_BASE - 1);
       return state.map(window =>
         window.id === action.payload
           ? { ...window, zIndex: maxZIndex + 1 }
@@ -62,7 +65,7 @@ export function WindowProvider({ children }: { children: ReactNode }) {
   const [windows, dispatch] = useReducer(windowReducer, []);
 
   const openWindow = (window: Omit<WindowState, 'zIndex'>) => {
-    const maxZIndex = Math.max(...windows.map(w => w.zIndex), 0);
+    const maxZIndex = Math.max(...windows.map(w => w.zIndex), WINDOW_Z_BASE - 1);
     dispatch({
       type: 'OPEN_WINDOW',
       payload: { ...window, zIndex: maxZIndex + 1 }

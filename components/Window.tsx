@@ -50,8 +50,6 @@ export default function Window({
       style={{
         width: windowState.width,
         height: windowState.height,
-        position: 'absolute',
-        zIndex: windowState.zIndex,
       }}
       onMouseDown={handleMouseDown}
     >
@@ -60,10 +58,11 @@ export default function Window({
         <div className="flex space-x-1">
           <button
             onClick={handleClose}
-            className="retro-button w-6 h-6 flex items-center justify-center p-0"
+            className="retro-button"
             title="Close"
+            type="button"
           >
-            <img src="/images/icons/close.png" alt="Close" className="w-3 h-3" />
+            ×
           </button>
         </div>
       </div>
@@ -82,6 +81,7 @@ export default function Window({
       onStop={() => setIsDragging(false)}
       handle=".retro-window-titlebar"
       bounds="parent"
+      style={{ zIndex: windowState.zIndex }}
     >
       {windowContent}
     </CustomDraggable>

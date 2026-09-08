@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT@9..144,300..600,50..100&family=Silkscreen:wght@400;700&family=Orbitron:wght@400;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT@9..144,300..600,50..100&family=Montserrat:ital,wght@1,700&family=Silkscreen:wght@400;700&family=Orbitron:wght@400;700;900&display=swap');
 
 :root {
   --canvas: #e7e7e7;
@@ -21,6 +21,16 @@
   box-sizing: border-box;
   padding: 0;
   margin: 0;
+}
+
+::selection {
+  background: #f1fa0b;
+  color: #000000;
+}
+
+::-moz-selection {
+  background: #f1fa0b;
+  color: #000000;
 }
 
 html,
@@ -42,44 +52,142 @@ body {
 }
 
 .retro-window {
-  /* background: #ffffff; */
-  /* border: 1px solid #000000; */
-  font-family: 'Times New Roman', serif;
+  background: #ffffff;
+  border: 1.5px solid #ff0004;
+  box-shadow: none;
+  font-family: 'Times New Roman', Times, serif;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 .retro-window-titlebar {
-  background: #909090;
-  color: #ffffff;
-  padding: 1px 6px;
-  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.05em;
+  background: #f0f0f0;
+  color: #ff0004;
+  padding: 3px 8px;
+  font-family: 'Montserrat', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.02em;
   text-transform: lowercase;
   display: flex;
   justify-content: space-between;
   align-items: center;
   cursor: move;
   user-select: none;
-  /* border-bottom: 1px solid #000000; */
+  flex-shrink: 0;
+  gap: 12px;
+  border-bottom: 1px solid #c0c0c0;
 }
 
 .retro-window-content {
-  background: #d4d4d4;
-  padding: 12px;
-  height: calc(100% - 40px);
+  background: #f0f0f0;
+  padding: 0;
+  flex: 1;
+  min-height: 0;
   overflow: auto;
   color: #000000;
+  border-top: none;
 }
 
 .retro-button {
-  padding: 1px;
-  font-size: 12px;
-  font-weight: bold;
+  padding: 0;
+  width: 18px;
+  height: 18px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
   cursor: pointer;
   user-select: none;
-  font-family: 'Times New Roman', serif;
+  font-family: 'Montserrat', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  color: #ff0004;
+  background: #ffffff;
+  border: 1.5px solid #ff0004;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.retro-window-titlebar .retro-button {
+  background: #f0f0f0;
+  border-color: #adadad;
+  color: #444343;
+}
+
+.retro-window-titlebar .retro-button:hover {
+  background: #e5e5e5;
+  border-color: #8f8f8f;
   color: #000000;
+}
+
+/* In-window browser chrome — subtle Windows-like toolbar */
+.window-browser-toolbar {
+  background: #f0f0f0;
+  border-bottom: 1px solid #c0c0c0;
+  padding: 4px 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.window-browser-toolbar .retro-button,
+.window-browser-btn {
+  width: 22px;
+  height: 22px;
+  padding: 2px;
+  color: #000000;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.window-browser-toolbar .retro-button:hover,
+.window-browser-btn:hover {
+  background: #e5e5e5;
+  border-color: #adadad;
+  color: #000000;
+}
+
+.window-browser-toolbar .retro-button:active,
+.window-browser-btn:active {
+  background: #dcdcdc;
+  border-color: #8f8f8f;
+}
+
+.window-browser-url {
+  flex: 1;
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid #7a7a7a;
+  box-shadow: inset 1px 1px 0 #d4d4d4;
+  padding: 3px 8px;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 12px;
+  color: #000000;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.window-panel {
+  background: #ffffff;
+  border: 1.5px solid #ff0004;
+}
+
+.window-heading {
+  font-family: 'Montserrat', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  font-style: italic;
+  color: #ff0004;
+  text-transform: lowercase;
 }
 
 .retro-icon {
@@ -144,6 +252,60 @@ body {
   overflow: visible;
 }
 
+.desktop-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  padding: 24px 48px 80px;
+  min-height: 100%;
+  justify-content: flex-start;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.desktop-section {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  align-items: start;
+  position: relative;
+}
+
+.desktop-section-title {
+  margin: 0;
+  padding-top: 0;
+  color: #E6FF00;
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  font-size: 45px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  line-height: 0.9;
+  white-space: nowrap;
+  filter: blur(2px);
+  position: absolute;
+  left: 0;
+  top: 24px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.desktop-section-title--absolute {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  padding-top: 0;
+}
+
+.desktop-section-icons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px 28px;
+  position: relative;
+  z-index: 1;
+}
+
 .retro-icon img {
   width: 100%;
   height: 100%;
@@ -159,7 +321,7 @@ body {
   margin-top: 8px;
   max-width: 123px;
   text-align: center;
-  line-height: 0.9;
+  line-height: 1.15;
   word-wrap: break-word;
   overflow-wrap: break-word;
 }
@@ -170,13 +332,14 @@ body {
 
 .desktop-icon-label-text {
   display: inline;
-  color: var(--ink);
+  color: #FF0004;
   background: transparent;
-  font-size: 12px;
-  font-weight: 400;
+  font-size: 15px;
+  font-weight: 700;
+  font-style: italic;
   text-transform: lowercase;
-  letter-spacing: 0.05em;
-  font-family: 'IBM Plex Mono', monospace;
+  letter-spacing: 0.02em;
+  font-family: 'Montserrat', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   padding: 1px 4px;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
@@ -184,8 +347,8 @@ body {
 }
 
 .desktop-icon:hover .desktop-icon-label-text {
-  background: #5a5a5a;
-  color: #fff;
+  background: #f1fa0b;
+  color: #ff0004;
 }
 
 /* Icon entrance */
@@ -213,25 +376,58 @@ body {
   bottom: 0;
   left: 0;
   right: 0;
-  height: 28px;
+  min-height: 36px;
   background: var(--chrome);
-  border-top: 1px solid var(--rule);
+  border-top: none;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0 14px;
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.06em;
+  justify-content: flex-start;
+  padding: 12px 18px 10px;
   color: var(--ink);
   z-index: 50;
   user-select: none;
+}
+
+.menubar-double-rule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7px;
+  border-top: 4px solid #ff0004;
+  border-bottom: 1.5px solid #ff0004;
+  box-sizing: border-box;
+  pointer-events: none;
 }
 
 .menubar-section {
   display: flex;
   align-items: center;
   gap: 14px;
+}
+
+.menubar-credit {
+  margin: 0;
+  font-family: 'Montserrat', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+
+.menubar-credit-brand {
+  color: #ff0004;
+}
+
+.menubar-credit-cn {
+  font-family: 'Songti SC', 'Songti', 'STSong', serif;
+  font-style: normal;
+  font-weight: 400;
+  color: #f1fa0b;
+  -webkit-text-stroke: 2px #000;
+  paint-order: stroke fill;
 }
 
 .menubar-mark {
@@ -376,6 +572,28 @@ body {
     font-size: 10px;
   }
 
+  .desktop-sections {
+    gap: 48px;
+    padding: 20px 16px 72px;
+  }
+
+  .desktop-section {
+    grid-template-columns: 1fr;
+    gap: 0;
+    min-height: 140px;
+  }
+
+  .desktop-section-title {
+    margin: 0;
+    font-size: 42px;
+    filter: blur(2px);
+    top: 28px;
+  }
+
+  .desktop-section-icons {
+    gap: 4px 8px;
+  }
+
   .desktop-icon {
     width: 92px;
     margin: 6px 4px 12px;
@@ -389,7 +607,7 @@ body {
   }
 
   .desktop-icon-label-text {
-    font-size: 11px;
+    font-size: 14px;
   }
 
   .desktop-icon-new-badge {

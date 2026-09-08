@@ -11,6 +11,7 @@ interface CustomDraggableProps {
   handle?: string;
   bounds?: string;
   className?: string;
+  style?: React.CSSProperties;
 }
 
 export default function CustomDraggable({
@@ -22,6 +23,7 @@ export default function CustomDraggable({
   handle = '.draggable-handle',
   bounds = 'parent',
   className = '',
+  style,
 }: CustomDraggableProps) {
   const [isDragging, setIsDragging] = useState(false);
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
@@ -111,6 +113,7 @@ export default function CustomDraggable({
       style={{
         left: currentPosition.x,
         top: currentPosition.y,
+        ...style,
       }}
       onMouseDown={handleMouseDown}
     >

@@ -21,23 +21,24 @@ export default function ArchiveWindow() {
   return (
     <div className="h-full bg-white text-black flex flex-col">
       {/* Browser Toolbar */}
-      <div className="bg-gray-200 p-2 flex items-center space-x-2">
+      <div className="window-browser-toolbar">
         <button
           onClick={handleRefresh}
-          className="retro-button w-6 h-6 flex items-center justify-center p-0"
+          className="retro-button"
           title="Refresh"
+          type="button"
         >
           <img src="/images/icons/refresh.png" alt="Refresh" className={`w-3 h-3 ${isLoading ? 'animate-spin' : ''}`} />
         </button>
 
-        <div className="flex-1 bg-white px-2 py-1 text-xs">
-          <span className="text-black">{currentUrl}</span>
+        <div className="window-browser-url">
+          <span>{currentUrl}</span>
         </div>
 
         <button
           type="button"
           onClick={handleExternal}
-          className="retro-button w-6 h-6 flex items-center justify-center p-0"
+          className="retro-button"
           title="Open in new tab"
         >
           <img src="/images/icons/external.png" alt="External" className="w-3 h-3" />
@@ -55,12 +56,6 @@ export default function ArchiveWindow() {
       </div>
 
       {/* Status Bar */}
-      <div className="bg-gray-200 border-t-2 border-black px-2 py-1 text-xs text-black">
-        <div className="flex justify-between items-center">
-          <span>Status: {isLoading ? 'Loading...' : 'Ready'}</span>
-          <span>URL: {currentUrl}</span>
-        </div>
-      </div>
     </div>
   );
 }

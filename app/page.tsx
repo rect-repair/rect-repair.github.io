@@ -18,6 +18,7 @@ import HtmlDayWindow from '@/components/windows/HtmlDayWindow';
 import MentionsWindow from '@/components/windows/MentionsWindow';
 import EncounterWindow from '@/components/windows/EncounterWindow';
 import ScreeningGuidelinesWindow from '@/components/windows/ScreeningGuidelinesWindow';
+import CalendarWindow from '@/components/windows/CalendarWindow';
 
 interface DesktopIconDef {
   id: string;
@@ -71,6 +72,13 @@ const desktopSections: DesktopSection[] = [
         iconSrc: '/images/icons/report.png',
         iconAlt: 'Mentions',
         openPath: 'mentions',
+      },
+      {
+        id: 'calendar',
+        label: 'calendar',
+        iconSrc: '/images/icons/events.png',
+        iconAlt: 'Calendar',
+        openPath: 'calendar',
       },
       {
         id: 'archive',
@@ -289,6 +297,15 @@ function DesktopContent() {
         height: 440,
         isVisible: true,
       },
+      calendar: {
+        id: 'calendar',
+        title: 'calendar',
+        x: 72,
+        y: 40,
+        width: 920,
+        height: 580,
+        isVisible: true,
+      },
       'alternative-reality': {
         id: 'alternative-reality',
         title: '[[alternate reality]]: WEEK!',
@@ -482,6 +499,7 @@ function DesktopContent() {
           {window.id === 'kyoto' && <KyotoWindow />}
           {window.id === 'about' && <AboutWindow />}
           {window.id === 'mentions' && <MentionsWindow />}
+          {window.id === 'calendar' && <CalendarWindow />}
           {window.id === 'alternative-reality' && <AlternativeRealityWindow />}
           {window.id === 'happy-trading-post' && <TradingWindow />}
           {window.id === 'html-2026' && <HtmlDayWindow />}

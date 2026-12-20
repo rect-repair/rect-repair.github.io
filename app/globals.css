@@ -174,7 +174,7 @@ body {
 .calendar-header,
 .calendar-row {
   display: grid;
-  grid-template-columns: 90px 148px minmax(0, 1fr) 160px;
+  grid-template-columns: 104px 148px minmax(0, 1fr) 160px;
   gap: 0;
   align-items: stretch;
   padding: 0;
@@ -451,7 +451,7 @@ a.calendar-title:hover {
 
   .calendar-header,
   .calendar-row {
-    grid-template-columns: 82px minmax(0, 1fr);
+    grid-template-columns: 104px minmax(0, 1fr);
     gap: 0;
   }
 

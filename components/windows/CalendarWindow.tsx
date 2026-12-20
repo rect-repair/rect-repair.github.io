@@ -25,6 +25,24 @@ type CalendarEvent = {
  */
 const calendarEvents: CalendarEvent[] = [
   {
+    id: 'winners-game',
+    date: '2026.10.23–25',
+    en: {
+      location: 'Mañana · Haikou',
+      title: 'The Winner’s Game',
+      description:
+        'Hundreds of players traded assets and formed alliances by the sea. The final coin values stayed secret until the market closed.',
+    },
+    zh: {
+      title: '成功者游戏',
+      description:
+        '在小红书「明日公园」，数百名玩家在海边交易、结盟。直到休市，大家才知道手里的钱币值多少。',
+    },
+    href: 'https://www.xiaohongshu.com/explore/6adb1a30000000003301f0ba',
+    poster: '/images/calendar/winners-game.jpg',
+    recaps: ['/images/calendar/winners-game-1.jpg', '/images/calendar/winners-game-2.jpg'],
+  },
+  {
     id: 'screening-guidelines',
     date: '2026.09.12',
     en: {
